@@ -1,0 +1,75 @@
+name: Daily content
+
+on:
+  schedule:
+    # Hong Kong 09:35 (UTC+8). GitHub scheduling can be delayed.
+    - cron: '35 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-content-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: >-
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generate and durably publish each outcome
+        id: generate
+        env:
+          AI_KEY_SOURCE: user
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_TOKEN_PARAM: ${{ vars.AI_TOKEN_PARAM }}
+          AI_REASONING_EFFORT: ${{ vars.AI_REASONING_EFFORT }}
+          DAILY_END_DATE: ${{ vars.DAILY_END_DATE }}
+          DAILY_BRANCH: ${{ github.event.repository.default_branch }}
+        # The script saves/pushes the ledger BEFORE every paid call and saves/
+        # pushes EACH result even when generation fails. Nonzero stays visible.
+        run: pnpm generate:daily
+      - name: Queue Vercel deployment, including partial failure or ready-day hook retry
+        if: >-
+          always() && steps.generate.outputs.expired == 'false'
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        # No URL logging, body logging, retry, redirects, or secret persistence.
+        run: |
+          node --input-type=module <<'NODE'
+          try {
+            const raw = process.env.VERCEL_DEPLOY_HOOK;
+            if (!raw) throw new Error();
+            const url = new URL(raw);
+            if (url.protocol !== 'https:' || url.hostname !== 'api.vercel.com' ||
+                url.port || url.username || url.password || url.search || url.hash ||
+                !/^\/v1\/integrations\/deploy\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)?$/.test(url.pathname)) {
+              throw new Error();
+            }
+            const response = await fetch(url, {
+              method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
+            });
+            if (!response.ok) throw new Error();
+            console.log('Vercel deploy hook 已接受／排隊；不是部署成功確認，請查看 Vercel 實際狀態。');
+          } catch {
+            console.error('Vercel deploy hook 未完成或尚未設定；未輸出URL或原始回覆。');
+            process.exitCode = 1;
+          }
+          NODE

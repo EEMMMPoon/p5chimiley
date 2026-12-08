@@ -1,0 +1,503 @@
+.daily-practice-page {
+  max-width: 1000px;
+  min-width: 0;
+  font-family: "Noto Sans TC", sans-serif;
+}
+.daily-practice-page p,
+.daily-practice-page li {
+  overflow-wrap: anywhere;
+}
+.daily-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 28px 32px;
+  border: 1px solid #e3e7d8;
+  border-radius: 14px;
+  background: #f3f3e8;
+}
+.daily-eyebrow,
+.daily-schedule-line,
+.daily-set-heading > span:first-child,
+.daily-local-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: #73836b;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.daily-hero h1 {
+  margin: 8px 0;
+  color: #334d40;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.daily-hero-copy > p {
+  max-width: 570px;
+  color: #68785f;
+  line-height: 1.95;
+}
+.daily-config-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+.daily-config-badges > span,
+.daily-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.daily-config-badges .basic,
+.daily-status-badge.is-active {
+  color: #457251;
+  background: #e5efdf;
+}
+.daily-config-badges .standard {
+  color: #ac684e;
+  background: #f8e8db;
+}
+.daily-config-badges .challenge {
+  color: #7b688e;
+  background: #eee8f2;
+}
+.daily-config-badges .daily-original,
+.daily-status-badge.is-waiting {
+  color: #876f42;
+  background: #f5ecd9;
+}
+.daily-schedule-line {
+  margin-top: 16px;
+}
+.daily-schedule-line strong {
+  color: #536c59;
+  font-variant-numeric: tabular-nums;
+}
+.daily-schedule-card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  flex: 0 0 185px;
+  text-align: center;
+}
+.daily-schedule-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: #718968;
+  background: #e5ecdd;
+}
+.daily-schedule-card small {
+  color: #79826e;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.daily-toolbar,
+.daily-date-controls,
+.daily-mode-actions,
+.daily-set-heading,
+.daily-overview-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.daily-toolbar {
+  justify-content: space-between;
+  margin: 22px 0 14px;
+}
+.daily-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid #dfe5d7;
+  border-radius: 7px;
+  color: #617558;
+  background: #fffefa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.daily-button:hover:not(:disabled),
+.daily-button.is-current {
+  color: #3c7358;
+  border-color: #92ac8f;
+  background: #eaf1e6;
+}
+.daily-button:disabled {
+  opacity: 0.55;
+}
+.daily-date-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #6a795f;
+  font-size: 12px;
+}
+.daily-date-picker input {
+  min-width: 0;
+  min-height: 44px;
+  max-width: 165px;
+  padding: 7px 10px;
+  border: 1px solid #dfe5d7;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #4d6858;
+  font-family: inherit;
+}
+.daily-toolbar-note {
+  width: 100%;
+  color: #79836e;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.daily-archive {
+  margin-bottom: 23px;
+  border: 1px solid #e5e9dd;
+  border-radius: 10px;
+  background: #fffefa;
+}
+.daily-archive summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 11px 17px;
+  color: #63795f;
+  font-size: 13px;
+  list-style: none;
+  cursor: pointer;
+}
+.daily-archive summary::-webkit-details-marker {
+  display: none;
+}
+.daily-archive summary > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.daily-archive summary small {
+  color: #859078;
+  font-size: 11px;
+}
+.daily-archive[open] summary {
+  border-bottom: 1px solid #edf0e6;
+}
+.daily-archive[open] summary > svg {
+  transform: rotate(180deg);
+}
+.daily-archive-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  max-height: 350px;
+  padding: 14px;
+  overflow-y: auto;
+}
+.daily-archive-list > p {
+  grid-column: 1 / -1;
+  color: #7a886e;
+  font-size: 12px;
+}
+.daily-archive-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e5e9db;
+  border-radius: 8px;
+  color: #738267;
+  background: #fafbf6;
+  text-align: left;
+  line-height: 1.7;
+  font-size: 11px;
+}
+.daily-archive-item > span {
+  color: #ac7759;
+}
+.daily-archive-item > span.is-ready {
+  color: #648567;
+}
+.daily-archive-item:hover,
+.daily-archive-item.is-selected {
+  border-color: #8fae87;
+  background: #edf4e7;
+}
+.daily-state-card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 270px;
+  padding: 44px 28px;
+  border: 1px solid #e3e7d8;
+  border-radius: 13px;
+  background: #f7f8ef;
+  color: #769065;
+  text-align: center;
+}
+.daily-state-card h2 {
+  color: #526e51;
+  font-size: 21px;
+  line-height: 1.7;
+}
+.daily-state-card p {
+  max-width: 610px;
+  color: #748269;
+  font-size: 13px;
+  line-height: 1.95;
+}
+.daily-state-card small,
+.daily-state-card time {
+  color: #828c73;
+  font-size: 11px;
+  line-height: 1.85;
+}
+.daily-state-card.is-error {
+  border-color: #eddccb;
+  background: #fcf3eb;
+  color: #b77e62;
+}
+.daily-state-card.is-error h2 {
+  color: #956d56;
+}
+.daily-server-message {
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: #edf1e3;
+}
+.daily-practice-set {
+  min-width: 0;
+}
+.daily-set-heading {
+  margin: 22px 0 13px;
+}
+.daily-past-note {
+  margin-bottom: 14px;
+  padding: 10px 13px;
+  border-left: 3px solid #c89b76;
+  border-radius: 0 6px 6px 0;
+  background: #faf0e7;
+  color: #937259;
+  font-size: 12px;
+}
+.daily-independent-note {
+  margin-bottom: 17px;
+  color: #788571;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.daily-overview {
+  margin-bottom: 22px;
+  padding: 20px;
+  border: 1px solid #e2e7db;
+  border-radius: 12px;
+  background: #fffefa;
+}
+.daily-overview-heading {
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.daily-overview-heading h2 {
+  color: #476750;
+  font-size: 16px;
+  font-weight: 600;
+}
+.daily-overview-heading > span {
+  color: #7e8b74;
+  font-size: 11px;
+}
+.daily-position-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 17px;
+  padding: 0;
+  list-style: none;
+}
+.daily-position-list > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 11px 6px;
+  border: 1px solid #e5e9de;
+  border-radius: 9px;
+  color: #6c8466;
+  background: #f7f9f2;
+  text-align: center;
+}
+.daily-position-list > li.standard {
+  color: #a87558;
+  background: #fcf6ed;
+}
+.daily-position-list > li.challenge {
+  color: #867398;
+  background: #f6f3f8;
+}
+.daily-position-list > li.is-current {
+  border-color: #7f9d76;
+  box-shadow: 0 0 0 1px #7f9d76;
+}
+.daily-position-number {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.daily-position-list strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+.daily-position-list small {
+  font-size: 10px;
+}
+.daily-position-topic {
+  max-width: 100%;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #85907c;
+}
+.daily-round-note {
+  margin-top: 11px;
+  color: #87907f;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.daily-completion-note {
+  display: block;
+  margin-top: 18px;
+  color: #7b8971;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.daily-local-note {
+  margin-top: 16px;
+}
+.daily-practice-page button:focus-visible,
+.daily-practice-page input:focus-visible,
+.daily-practice-page summary:focus-visible {
+  outline: 3px solid #d6aa56;
+  outline-offset: 4px;
+}
+.daily-spinner {
+  animation: daily-spin 1.2s linear infinite;
+}
+@keyframes daily-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 980px) {
+  .daily-hero {
+    padding: 25px;
+  }
+  .daily-schedule-card {
+    flex-basis: 165px;
+  }
+  .daily-archive-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .daily-position-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .daily-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 19px;
+    padding: 22px 20px;
+  }
+  .daily-hero h1 {
+    font-size: 28px;
+  }
+  .daily-hero-copy > p {
+    font-size: 13px;
+  }
+  .daily-schedule-card {
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-top: 15px;
+    border-top: 1px solid #e4e5d6;
+    text-align: left;
+  }
+  .daily-schedule-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .daily-schedule-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .daily-schedule-card small {
+    flex: 1 1 160px;
+  }
+  .daily-date-controls {
+    flex: 1 1 100%;
+  }
+  .daily-date-picker {
+    flex: 1;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .daily-date-picker input {
+    width: 145px;
+    padding: 7px;
+  }
+  .daily-toolbar > .daily-button {
+    margin-left: auto;
+  }
+  .daily-archive-list {
+    grid-template-columns: 1fr;
+    max-height: 315px;
+    padding: 10px;
+  }
+  .daily-overview {
+    padding: 16px 13px;
+  }
+  .daily-mode-actions {
+    gap: 7px;
+  }
+  .daily-mode-actions .daily-button {
+    flex: 1 1 45%;
+    padding: 9px 7px;
+  }
+  .daily-state-card {
+    padding: 36px 20px;
+  }
+  .daily-position-list {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .daily-date-picker > span {
+    display: none;
+  }
+  .daily-position-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-spinner {
+    animation: none;
+  }
+}

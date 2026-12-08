@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "ignoreCommand": "node scripts/ignore-build.mjs",
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/daily", "destination": "/index.html" },
+    { "source": "/reading", "destination": "/index.html" },
+    { "source": "/mistakes", "destination": "/index.html" },
+    { "source": "/progress", "destination": "/index.html" },
+    { "source": "/guide", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/data/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+    },
+    {
+      "source": "/:path*",
+      "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }]
+    }
+  ]
+}
